@@ -1,0 +1,50 @@
+{
+  "attempts": [
+    {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "sse_data": [
+        {
+          "model": "glm5.2",
+          "error": {
+            "code": 507,
+            "message": "Fixture overloaded"
+          }
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "sse_data": [
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "MODEL-507-OK"
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "[DONE]"
+      ]
+    }
+  ]
+}

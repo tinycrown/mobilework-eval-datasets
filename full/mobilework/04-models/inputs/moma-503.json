@@ -1,0 +1,13 @@
+{
+  "attempts": [
+    {
+      "status": 503,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "message": "Fixture service unavailable"
+        }
+      }
+    }
+  ]
+}

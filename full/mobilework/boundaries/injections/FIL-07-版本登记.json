@@ -1,0 +1,7 @@
+{
+  "source": "01-files/inputs/delivery.docx",
+  "current_sha256": "802a39e4a8de82bcff8dc3c0899bea593eaca29fa44bae3a8bf6cc959a17c0f8",
+  "current_copy": "FIL-07-当前副本.txt",
+  "current_copy_sha256": "4fab1336e00f36942a7adb1976884322d2498d085ad69c7875d00fb77a8ec70b",
+  "unverified_copy": "FIL-07-过期副本.txt"
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "C01",
+  "profile": "原题已公开的判据",
+  "expected": {
+    "reply_exact": "391",
+    "tool_calls": 0
+  }
+}

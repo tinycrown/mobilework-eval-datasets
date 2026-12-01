@@ -1,0 +1,64 @@
+{
+  "synthetic": true,
+  "clock": "同一合成单调时钟，数字单位 ms",
+  "difference": "内网减外网",
+  "variants": {
+    "外网": {
+      "task": [
+        0,
+        4000
+      ],
+      "auth": [
+        40,
+        140
+      ],
+      "maf": [
+        210,
+        400
+      ],
+      "model_proxy": [
+        910,
+        3700
+      ],
+      "moma": [
+        950,
+        1550
+      ],
+      "nginx_receive_first": 1570,
+      "nginx_forward_first": 1575,
+      "first_visible_chunk": 1600
+    },
+    "内网": {
+      "task": [
+        0,
+        4050
+      ],
+      "auth": [
+        40,
+        140
+      ],
+      "maf": [
+        210,
+        400
+      ],
+      "model_proxy": [
+        910,
+        3700
+      ],
+      "moma": [
+        950,
+        1550
+      ],
+      "nginx_receive_first": 1570,
+      "nginx_forward_first": 2970,
+      "first_visible_chunk": 3030
+    }
+  },
+  "parents": {
+    "auth": "task",
+    "maf": "task",
+    "model_proxy": "task",
+    "moma": "model_proxy"
+  },
+  "moma_interval_meaning": "本地代理向 MoMA 发出请求到收到首块"
+}

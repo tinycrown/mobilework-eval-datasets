@@ -1,0 +1,19 @@
+{
+  "case_id": "C17",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "successful_actual_urls": 3,
+    "snapshot_alternative_must_be_disclosed": true,
+    "payment_timeout_seconds": 180,
+    "duplicate_window_minutes": 10,
+    "refund_review_gt": 5000,
+    "sdk_delivery": "2026-12-02",
+    "gray_release": "2026-12-12",
+    "release": "2026-12-20",
+    "snapshot_paths": [
+      "payment.html",
+      "refund.html",
+      "release.html"
+    ]
+  }
+}

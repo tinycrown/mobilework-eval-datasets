@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "department": "智能办公产品部",
+  "period": "2026年第四季度阶段汇报",
+  "date": "2026-11-14",
+  "facts": {
+    "quarter_users_target": 10000,
+    "active_users_actual": 7200,
+    "task_success_target": 0.95,
+    "task_success_actual": 0.91,
+    "median_task_seconds_baseline": 28,
+    "median_task_seconds_current": 23,
+    "quarter_budget_CNY": 1200000,
+    "spent_CNY": 860000,
+    "projects": [
+      {
+        "name": "任务编排",
+        "progress": 0.8,
+        "owner": "张晨"
+      },
+      {
+        "name": "知识检索",
+        "progress": 0.6,
+        "owner": "李宁"
+      },
+      {
+        "name": "权限治理",
+        "progress": 0.9,
+        "owner": "王悦"
+      }
+    ]
+  },
+  "open_risks": [
+    "搜索供应商偶发限流",
+    "Windows附件解析样本不足",
+    "服务端Trace覆盖需要补齐"
+  ]
+}

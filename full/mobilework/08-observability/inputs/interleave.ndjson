@@ -1,0 +1,5 @@
+{"kind":"action","operationId":"qa-op-a","at":1}
+{"kind":"action","operationId":"qa-op-b","at":2}
+{"kind":"serverRequest","operationId":"qa-op-b","requestId":"qa-req-b","at":3}
+{"kind":"serverRequest","requestId":"qa-background","at":4}
+{"kind":"serverRequest","operationId":"qa-op-a","requestId":"qa-req-a","at":5}

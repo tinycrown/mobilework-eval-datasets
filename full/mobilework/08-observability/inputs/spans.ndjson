@@ -1,0 +1,4 @@
+{"traceId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","spanId":"2222222222222222","parentSpanId":"1111111111111111","name":"mobile_work.llm","startUs":2000,"endUs":5000,"attrs":{}}
+{"traceId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","spanId":"1111111111111111","name":"mobile_work.session","startUs":1000,"endUs":6000,"attrs":{"session.id":"ses-qa"}}
+{"traceId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","spanId":"2222222222222222","parentSpanId":"1111111111111111","name":"mobile_work.llm","startUs":2000,"endUs":5000,"attrs":{}}
+{"traceId":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","spanId":"3333333333333333","name":"mobile_work.llm","startUs":7000,"endUs":8000,"attrs":{}}

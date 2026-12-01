@@ -1,0 +1,8 @@
+{
+  "case_id": "C13",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "slides": 10,
+    "points_per_slide": 3
+  }
+}

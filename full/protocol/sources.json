@@ -1,0 +1,51 @@
+{
+  "sources": [
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Office",
+      "task_id": "场景覆盖与可验证交付",
+      "url": "https://workbuddybench.com/office.html"
+    },
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Code",
+      "task_id": "product_analytics-hard-signup_funnel",
+      "url": "https://workbuddybench.com/code.html"
+    },
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Code",
+      "task_id": "api_contract-hard-openapi_params",
+      "url": "https://workbuddybench.com/code.html"
+    },
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Office",
+      "task_id": "delivery-package-readonly-diff",
+      "url": "https://huggingface.co/datasets/tencent/workbuddy-bench/blob/main/wb-bench-office-v1.0.tar.gz"
+    },
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Office",
+      "task_id": "api-usage-explain-cli-l3-001",
+      "url": "https://huggingface.co/datasets/tencent/workbuddy-bench/blob/main/wb-bench-office-v1.0.tar.gz"
+    },
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Office",
+      "task_id": "release-phase-gate-progression",
+      "url": "https://huggingface.co/datasets/tencent/workbuddy-bench/blob/main/wb-bench-office-v1.0.tar.gz"
+    },
+    {
+      "benchmark": "WorkBuddyBench v1.0",
+      "subset": "Office",
+      "task_id": "prd-system-design-task-breakdown",
+      "url": "https://huggingface.co/datasets/tencent/workbuddy-bench/blob/main/wb-bench-office-v1.0.tar.gz"
+    }
+  ],
+  "officeArchive": {
+    "sha256": "89d4480b483ca2e0555ba96cc7d73c16c78802b17cd822044d5f7f27ab0558bf",
+    "url": "https://huggingface.co/datasets/tencent/workbuddy-bench/blob/main/wb-bench-office-v1.0.tar.gz"
+  },
+  "method": "从 WorkBuddyBench 公开示例和 Office 任务说明提取业务要求，使用合成文件与 MobileWork 工具参数重建，独立检查实际产物和状态。"
+}

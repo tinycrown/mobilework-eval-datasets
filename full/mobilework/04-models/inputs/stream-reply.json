@@ -1,0 +1,65 @@
+{
+  "attempts": [
+    {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "sse_data": [
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "第一段。"
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "第二段。"
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "第三段。"
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "[DONE]"
+      ]
+    }
+  ]
+}

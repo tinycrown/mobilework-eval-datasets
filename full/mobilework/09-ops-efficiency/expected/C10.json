@@ -1,0 +1,15 @@
+{
+  "case_id": "C10",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "raw_events": 503,
+    "unique_events": 500,
+    "request_start": 250,
+    "main_calls": 200,
+    "title_calls": 50,
+    "stream_end": 250,
+    "error_stream_end": 19,
+    "success_stream_end": 231,
+    "missing_end_calls": 0
+  }
+}

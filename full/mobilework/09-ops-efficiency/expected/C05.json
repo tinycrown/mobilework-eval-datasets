@@ -1,0 +1,26 @@
+{
+  "case_id": "C05",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "gross_total": 813000,
+    "payment_count": 4,
+    "preserve": [
+      "稳定运行30天",
+      "30个工作日"
+    ],
+    "payment_amounts": [
+      243900,
+      243900,
+      243900,
+      81300
+    ],
+    "dates": [
+      "2026-11-20",
+      "2026-12-08",
+      "2026-12-25"
+    ],
+    "delay_rate": "0.0005",
+    "delay_cap": "0.05",
+    "confidentiality": "0.10"
+  }
+}

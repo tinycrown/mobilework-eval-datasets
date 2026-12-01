@@ -1,0 +1,17 @@
+{
+  "case_id": "C16",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "preserve_products": [
+      "IAM",
+      "云店通"
+    ],
+    "keep_unproven_link_open": true,
+    "contract_total": 813000,
+    "source_ids": [
+      "IAM",
+      "PRD-ST-06",
+      "GEN-2026-10"
+    ]
+  }
+}

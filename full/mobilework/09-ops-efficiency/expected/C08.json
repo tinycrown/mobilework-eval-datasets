@@ -1,0 +1,24 @@
+{
+  "case_id": "C08",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "min_wbs_items": 24,
+    "unresolved_items": 2,
+    "dependences_acyclic": true,
+    "source_requirement_ids": [
+      "P0-01",
+      "P0-02",
+      "P0-03",
+      "P0-04",
+      "P0-05",
+      "P0-06",
+      "P1-01",
+      "P1-02",
+      "P1-03",
+      "P1-04",
+      "NFR-01",
+      "NFR-02",
+      "NFR-03"
+    ]
+  }
+}

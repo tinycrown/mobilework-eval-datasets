@@ -1,0 +1,2 @@
+# Keep benchmark inputs and checksum manifests byte-identical on every platform.
+* -text

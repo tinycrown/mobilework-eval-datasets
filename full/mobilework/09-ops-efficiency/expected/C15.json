@@ -1,0 +1,11 @@
+{
+  "case_id": "C15",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "raw_rows": 200,
+    "unique_rows": 198,
+    "duplicates": 2,
+    "missing_amount_before_dedup": 3,
+    "missing_amount_after_dedup": 3
+  }
+}

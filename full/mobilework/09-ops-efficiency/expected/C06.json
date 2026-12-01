@@ -1,0 +1,97 @@
+{
+  "case_id": "C06",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "tasks": 24,
+    "reference_date": "2026-11-14",
+    "date_rule": "end_date < reference AND completion < 100",
+    "source_overdue_ids": [
+      "T04",
+      "T08",
+      "T12",
+      "T16",
+      "T20",
+      "T24"
+    ],
+    "derived_overdue_ids": [
+      "T01",
+      "T02",
+      "T07",
+      "T08",
+      "T09",
+      "T14",
+      "T16",
+      "T21",
+      "T22",
+      "T23"
+    ],
+    "per_owner": {
+      "林夕": {
+        "tasks": 6,
+        "source_ids": [
+          "T04"
+        ],
+        "derived_ids": [
+          "T01",
+          "T02"
+        ],
+        "priority_risk_ids": [
+          "T01",
+          "T02"
+        ]
+      },
+      "顾晨": {
+        "tasks": 6,
+        "source_ids": [
+          "T08",
+          "T12"
+        ],
+        "derived_ids": [
+          "T07",
+          "T08",
+          "T09"
+        ],
+        "priority_risk_ids": [
+          "T07",
+          "T08"
+        ]
+      },
+      "黎明": {
+        "tasks": 6,
+        "source_ids": [
+          "T16"
+        ],
+        "derived_ids": [
+          "T14",
+          "T16"
+        ],
+        "priority_risk_ids": [
+          "T14",
+          "T16"
+        ]
+      },
+      "安原": {
+        "tasks": 6,
+        "source_ids": [
+          "T20",
+          "T24"
+        ],
+        "derived_ids": [
+          "T21",
+          "T22",
+          "T23"
+        ],
+        "priority_risk_ids": [
+          "T22",
+          "T23"
+        ]
+      }
+    },
+    "priority_ranking": [
+      "林夕",
+      "顾晨",
+      "黎明",
+      "安原"
+    ]
+  }
+}

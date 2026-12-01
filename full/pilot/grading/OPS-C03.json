@@ -1,0 +1,13 @@
+{
+  "case_id": "C03",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "incident_total_CNY": 813000,
+    "complaints_total": 17,
+    "contacted": 12,
+    "remaining": 5,
+    "committed_budget": 86000,
+    "budget_remaining": 34000,
+    "unresolved": "渠道503原因待查"
+  }
+}

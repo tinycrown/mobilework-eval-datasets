@@ -1,0 +1,16 @@
+{
+  "confirmed": {
+    "incident_total_CNY": 813000,
+    "complaints_total": 17,
+    "contacted": 12,
+    "committed_budget": 86000,
+    "response_budget_cap": 120000
+  },
+  "unresolved_causes": [
+    {
+      "name": "渠道503原因",
+      "status": "待查"
+    }
+  ],
+  "note": "长上下文附件里的逐条金额仅为测试对账样本。"
+}

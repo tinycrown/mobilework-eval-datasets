@@ -1,0 +1,17 @@
+C12: 代码执行 
+
+
+初步判断 json太大超过模型上下文 
+
+
+编写并运行parse_calls.py，读取[D:\myCode\mw\test\test_data\model-events.jsonl。按event_id去重，按model_call_id关联请求与结束，分别统计main与title调用、成功和异常结束、原始及去重事件数、缺失结束的调用。输出calls.csv和log_summary.json。再执行至少4项本地断言检查计数、重复事件、异常状态和调用配对。
+请在当前任务的输出目录 [D:\myCode\mw\test\result] 保存交付物。输入目录为 [D:\myCode\mw\test\test_data]。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。
+结构化字段约定。log_summary.json使用以下顶层键，可添加断言和证据字段。｛"raw_events": "原始事件数", "unique_events": "去重事件数", "request_start": "请求开始事件数", "stream_end": "流结束事件数", "main_calls": "main调用数", "title_calls": "title调用数", "error_stream_end": "异常结束数", "success_stream_end": "成功结束数", "missing_end_calls": "缺失结束调用数"｝。计数字段使用整数，金额使用十进制字符串。
+
+
+C10:  word相关
+
+初步判断 读work乱码了 
+
+分别阅读D:\myCode\mw\test\test_data\产品需求文档.docx和D:\myCode\mw\test\test_data\部门OKR事实.json。生成5至7页Word文档review.docx，面向部门负责人，分为产品需求交付检查、部门OKR进展两个独立章节。列出已知数值、外部依赖、待确认事项及建议行动。两份素材的项目关联未给出，保留各自口径。Word包含标题、摘要、至少2张表、页码，另输出facts.json作为核对索引。
+请在当前任务的输出目录 [D:\myCode\mw\test\test_data] 保存交付物。输入目录为 [D:\myCode\mw\test\test_data]。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。

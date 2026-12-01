@@ -1,0 +1,13 @@
+{
+  "case_id": "C19",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "synthetic": true,
+    "task_delta_ms": 50,
+    "first_chunk_delta_ms": 1430,
+    "nginx_first_chunk_forward_wait_ms": 1400,
+    "auth_duration_ms_each": 100,
+    "maf_duration_ms_each": 190,
+    "moma_first_chunk_wait_ms_each": 600
+  }
+}

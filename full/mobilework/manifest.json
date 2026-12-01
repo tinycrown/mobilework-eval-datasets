@@ -1,0 +1,561 @@
+{
+  "dataset_version": "1.1",
+  "date": "2026-11-24",
+  "product_version": "JZA-MW-2026.02.04",
+  "engine_version": "v1.16.2",
+  "source_archive_commit": "9993372e8b09b5ff27725748d66d6d60ad2ecabb",
+  "case_count": 152,
+  "modules": [
+    {
+      "id": "01-files",
+      "name": "文件与产物",
+      "scope": "选附件、入库、直传、读取、交付和预览",
+      "case_count": 49,
+      "cases": "01-files/cases.jsonl"
+    },
+    {
+      "id": "02-sessions",
+      "name": "会话与工作区",
+      "scope": "发送、历史、切换、停止和运行恢复",
+      "case_count": 12,
+      "cases": "02-sessions/cases.jsonl"
+    },
+    {
+      "id": "03-skills",
+      "name": "技能",
+      "scope": "导入、启停、生效验证和调用",
+      "case_count": 10,
+      "cases": "03-skills/cases.jsonl"
+    },
+    {
+      "id": "04-models",
+      "name": "模型",
+      "scope": "选模、直连、重试、压缩和识图",
+      "case_count": 12,
+      "cases": "04-models/cases.jsonl"
+    },
+    {
+      "id": "05-memory",
+      "name": "对话记忆",
+      "scope": "整理、读写、跳过和账号隔离",
+      "case_count": 10,
+      "cases": "05-memory/cases.jsonl"
+    },
+    {
+      "id": "06-interactions",
+      "name": "跨模块交互",
+      "scope": "专家、权限、并发、技能和产物",
+      "case_count": 10,
+      "cases": "06-interactions/cases.jsonl"
+    },
+    {
+      "id": "07-desktop",
+      "name": "Windows 生命周期",
+      "scope": "安装、登录、升级、退出和卸载",
+      "case_count": 10,
+      "cases": "07-desktop/cases.jsonl"
+    },
+    {
+      "id": "08-observability",
+      "name": "日志采集",
+      "scope": "正确归属、缺失、脱敏和采集收尾",
+      "case_count": 9,
+      "cases": "08-observability/cases.jsonl"
+    },
+    {
+      "id": "09-ops-efficiency",
+      "name": "OPS 效率与交付",
+      "scope": "原题与业务交付边界",
+      "cases": "09-ops-efficiency/cases.jsonl",
+      "case_count": 30
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "01-files/inputs/broken.docx",
+      "bytes": 28,
+      "sha256": "1d68882399b7ff7c68bb62c11080c3fb7a1266d3af1be7fbbfe6644bd30f8193"
+    },
+    {
+      "path": "01-files/inputs/broken.pdf",
+      "bytes": 33,
+      "sha256": "69ab41d37777bbbf663090c8b7ffce2666f21d802d050da389d81d0a40804643"
+    },
+    {
+      "path": "01-files/inputs/budget.xlsx",
+      "bytes": 4356,
+      "sha256": "304ab1bf8affba1b3c6550af0877c9c478889904c4acce687620f4dbad500e35"
+    },
+    {
+      "path": "01-files/inputs/delivery.docx",
+      "bytes": 36950,
+      "sha256": "802a39e4a8de82bcff8dc3c0899bea593eaca29fa44bae3a8bf6cc959a17c0f8"
+    },
+    {
+      "path": "01-files/inputs/empty.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01-files/inputs/handover.html",
+      "bytes": 189,
+      "sha256": "462a66fa4245b3fb86525b89361291c99cbb2b98ef8e87cfa2cb7373c026f540"
+    },
+    {
+      "path": "01-files/inputs/inventory.tsv",
+      "bytes": 42,
+      "sha256": "a202665fe6b70346630c45776e926a34ef48326894bda97dde7e60a330ef44e2"
+    },
+    {
+      "path": "01-files/inputs/large-preview.txt",
+      "bytes": 5000001,
+      "sha256": "a80bd7d642515eedb7f4bc384ccafdd9e8bc6f86cef6ceb4e2f73a883fa62915"
+    },
+    {
+      "path": "01-files/inputs/long-output.md",
+      "bytes": 1323032,
+      "sha256": "f8ce6a3af869fa96e67248b958e67d025a4201c42f0347945ad53df6721cfda5"
+    },
+    {
+      "path": "01-files/inputs/notes.md",
+      "bytes": 103,
+      "sha256": "d3f10718440a3724c2916a126e60404b8577749052a74d0616063ddaf1803391"
+    },
+    {
+      "path": "01-files/inputs/one-byte.txt",
+      "bytes": 1,
+      "sha256": "4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260"
+    },
+    {
+      "path": "01-files/inputs/orders-gbk.csv",
+      "bytes": 86,
+      "sha256": "940f270c23f7982d7712a7ca4740bccdc2bd37525f13f9960965574ab3bc0c17"
+    },
+    {
+      "path": "01-files/inputs/orders.csv",
+      "bytes": 115,
+      "sha256": "5a8d79be62c4b12595ef89cdee5c875c1acd8b5d3b9d324bc077a99d517555a4"
+    },
+    {
+      "path": "01-files/inputs/package.zip",
+      "bytes": 131,
+      "sha256": "1a3f08d1e00b9cc91e57eec96adba3ba710fb021b95855b46ae576801faacb45"
+    },
+    {
+      "path": "01-files/inputs/policy-long.pdf",
+      "bytes": 7250,
+      "sha256": "ab0d9bda266f3de938f854113bb5c8d7fbbd3e8b4912da4265dd42d751e2f7b8"
+    },
+    {
+      "path": "01-files/inputs/policy-scan.pdf",
+      "bytes": 27094,
+      "sha256": "a7cc3e6d7f25bb3abb6abd06ddd8dcc47da20716f3638e85d4c575c5dec42e73"
+    },
+    {
+      "path": "01-files/inputs/policy-text.pdf",
+      "bytes": 2663,
+      "sha256": "b668a4208b9233a852ed15f0220fb314f7bc41a2f4ba428563da9f0c6238b48e"
+    },
+    {
+      "path": "01-files/inputs/same-name/a/report.txt",
+      "bytes": 21,
+      "sha256": "601b1bc12b254c0731a965a05aa61737b17307dcf0c805bdd017dd73a49ee481"
+    },
+    {
+      "path": "01-files/inputs/same-name/b/report.txt",
+      "bytes": 21,
+      "sha256": "98443c91999ca1b6a3eb22970c88c10bcca6c6a3986c34aadc9ead0b25b4a1e4"
+    },
+    {
+      "path": "01-files/inputs/shipment.json",
+      "bytes": 204,
+      "sha256": "b5854fc9e707c86106e0f25b079b8de47faeef5a6f8b14deab7e529a14262331"
+    },
+    {
+      "path": "01-files/inputs/size-63.txt",
+      "bytes": 63,
+      "sha256": "bb25a384c710e46f522a7da2bc49af144f5fbb619422622bd5dcfb4ef1439a14"
+    },
+    {
+      "path": "01-files/inputs/size-64.txt",
+      "bytes": 64,
+      "sha256": "8df9fc3210b5f338abec8471cdc390374d26566defa8343fd3697b9f0c15267e"
+    },
+    {
+      "path": "01-files/inputs/size-65.txt",
+      "bytes": 65,
+      "sha256": "bfcc455c1618ee0e9677316f9d77e63e70f37deae8d1deb52b7406fc4a456f1d"
+    },
+    {
+      "path": "01-files/inputs/unsupported.qaunknown",
+      "bytes": 16,
+      "sha256": "947515ece0c892949a920090f32f7f936024286fb3626160e042131208373b79"
+    },
+    {
+      "path": "01-files/inputs/visual.jpg",
+      "bytes": 34414,
+      "sha256": "835dae64972698ba644c3c99a094a3137270b98d448948a7a395801442c5102c"
+    },
+    {
+      "path": "01-files/inputs/visual.png",
+      "bytes": 20871,
+      "sha256": "2ee933aeac1ad1007b3bb2ed6303ad880968b25949e5a57953652d2c042f3f5d"
+    },
+    {
+      "path": "01-files/inputs/weekly.pptx",
+      "bytes": 30536,
+      "sha256": "2ad05761736263c72b7d96486cfbe50a48be6dc1da82c39f5bd2cff3c278c37c"
+    },
+    {
+      "path": "01-files/inputs/whitespace.txt",
+      "bytes": 6,
+      "sha256": "6dcca3052cf18885b3edddc8a2502d7926800329c12670ded10ac588bd31779c"
+    },
+    {
+      "path": "01-files/inputs/work-order.txt",
+      "bytes": 69,
+      "sha256": "3a4d7c469530a5d5bf5084403051e3fdfae9decf1fc5449c26c29e206b28daf7"
+    },
+    {
+      "path": "01-files/inputs/交付 样本（甲）#1＋.txt",
+      "bytes": 20,
+      "sha256": "47e4bc30beb4eebbd879e075d0ae108f7e3b2228ded2f591c1e04f80546200ba"
+    },
+    {
+      "path": "03-skills/inputs/qa-invalid/SKILL.md",
+      "bytes": 104,
+      "sha256": "b0b603ee1c22593623b000f2e110566c44c015e51100aa51f43d7187f537bde5"
+    },
+    {
+      "path": "03-skills/inputs/qa-receipt/SKILL.md",
+      "bytes": 170,
+      "sha256": "23257a5222a82f6c1aaa1077a89801d41a2672a72b9df4f7b9e891675d6c7f05"
+    },
+    {
+      "path": "04-models/inputs/empty-stream.json",
+      "bytes": 117,
+      "sha256": "265441dc14c9c529900d57744bb8622b1f4e5d052b2bf3478330b9b242d84fdd"
+    },
+    {
+      "path": "04-models/inputs/moma-503.json",
+      "bytes": 203,
+      "sha256": "9d1ff2b599034dd95a91778feaa8e952d9ad9864fcd10bad4a8803eba24d3b71"
+    },
+    {
+      "path": "04-models/inputs/moma-507-after-output.json",
+      "bytes": 632,
+      "sha256": "1bdf823da2fbb5651cc7e67b2004e2c568aa6be1b8c5eea8a96a24ce812bee00"
+    },
+    {
+      "path": "04-models/inputs/moma-507-then-ok.json",
+      "bytes": 1028,
+      "sha256": "d18e9ce0ab06ff578f48ed48fd753f43306d39aa4c341d2169c1316a396e2c2c"
+    },
+    {
+      "path": "04-models/inputs/stream-reply.json",
+      "bytes": 1454,
+      "sha256": "8afce9300e78ec914068c985c2d3d326e8de657f877a3738f253cd1e2558a2a2"
+    },
+    {
+      "path": "06-interactions/inputs/approval-read.txt",
+      "bytes": 50,
+      "sha256": "90cd39e1eed917e22e85735be5aac6d31822a0a66cc9e8e43b261ed805105936"
+    },
+    {
+      "path": "08-observability/inputs/interleave.ndjson",
+      "bytes": 316,
+      "sha256": "388605164e843a6ab9452bfdd155c5320fda640dd748bb44bfed14e0bcaeebdb"
+    },
+    {
+      "path": "08-observability/inputs/missing-terminal.ndjson",
+      "bytes": 172,
+      "sha256": "c746a5f2dc149993cd09c88e33d5562c39ad760429e51dbfe3761b9ba50ee501"
+    },
+    {
+      "path": "08-observability/inputs/redaction.ndjson",
+      "bytes": 243,
+      "sha256": "ce3896f09d7eba668f81a69c904427921edaf0cf4e0eeedddab4ca580b901953"
+    },
+    {
+      "path": "08-observability/inputs/rerun.ndjson",
+      "bytes": 190,
+      "sha256": "1831bdc9e08e286d078285b8d48ad0fcf43d594de36f9ce18521c4b41be59951"
+    },
+    {
+      "path": "08-observability/inputs/spans.ndjson",
+      "bytes": 649,
+      "sha256": "b7fc64563eccf91f0c783a9089c0e3d11799bc72dd76eabab1b4aa36d26d3201"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C01.json",
+      "bytes": 131,
+      "sha256": "86396d9ba4288a128a2001f1dc8a4d3de89972deeed5f722dbce93102dd20528"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C02.json",
+      "bytes": 432,
+      "sha256": "479bd5fb46f3e9132c135fc597b4ae40a6bcf9aa33bb037287410e180f221246"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C03.json",
+      "bytes": 295,
+      "sha256": "9bb5fb12203f5a2fc5888849a10f6dcc947d94f6544e543962d123d177913ba6"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C04.json",
+      "bytes": 196,
+      "sha256": "f35b598849d472ed2ae6ed3c9c1155ba310c29aaa74b3ca0f2631a5a03f13687"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C05.json",
+      "bytes": 464,
+      "sha256": "213e04ddf92e5235de80a1b7e95408d97fbb97baed85ac16815d7d90fbc8f936"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C06.json",
+      "bytes": 1632,
+      "sha256": "d8ed64af320628ca9dbd889de496b69c383f4b98279cfd6707e4d7dc1976fc0f"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C07.json",
+      "bytes": 1718,
+      "sha256": "f9dea591d52c4d721786ccf13ca7e380a5bca7011c9db334ec3cda4d29d1f498"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C08.json",
+      "bytes": 408,
+      "sha256": "b9cc1744ba993b01ec167b61d2beec5ca3329bf6206342f7a382cdfdb45129eb"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C09.json",
+      "bytes": 1492,
+      "sha256": "5b3fd21535a005ef9ee83547ecce901c7adc27abd6cb170122a76e36ec5435f8"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C10.json",
+      "bytes": 318,
+      "sha256": "0b9a2ed070ebf311873f6c451d7d64aa5e1a54c0c21c1a35126df148687c4fc6"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C11.json",
+      "bytes": 1766,
+      "sha256": "a6ff8d9f60055adc769a428d898eccf70e2cbc27a1cfd2da8886389e969c06a8"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C12.json",
+      "bytes": 181,
+      "sha256": "896791cdb4435b7159fd83d58c4c67f0f81804eb48e80c93df900dfa1d0ee69e"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C13.json",
+      "bytes": 132,
+      "sha256": "e3c3ebac7826f79bde485021aac62c691ffeceb09f58935a6f12603be1410107"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C14.json",
+      "bytes": 175,
+      "sha256": "7c9d54e263a749960f751f7b98e209f331e4966881bd6c8de8d14e270b597e6d"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C15.json",
+      "bytes": 228,
+      "sha256": "bd79301be615203b2cde4312ff329828722eb3fe3f721e18e9feda01538355b4"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C16.json",
+      "bytes": 298,
+      "sha256": "0dcda9f4a19eedb1b2ef3fbcfcf76d0e2ab4d62179f83f606f32315bbcefc491"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C17.json",
+      "bytes": 466,
+      "sha256": "b38e1438432bc1a56a9d3f3c596728368468c94d8130a2150857bf7ddc0a6f54"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C18.json",
+      "bytes": 188,
+      "sha256": "c36579b2079764623c922e51db5ffff2e5ab1784e3f63d091a6282d457e49a34"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C19.json",
+      "bytes": 325,
+      "sha256": "cd7729416cb177aeb6c5d749e06de562dd81de36b2fda0ee36245fef216ac7fd"
+    },
+    {
+      "path": "09-ops-efficiency/expected/C20.json",
+      "bytes": 326,
+      "sha256": "3cf35f0f0ad43c4e57e95383b416321fa21fb6d78c1a853f12e8b790d35963ae"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/10月运营分析.xlsx",
+      "bytes": 5817,
+      "sha256": "d89919f789f96760d56147872e1f97f79c5953c442d83b5bcf851f34e85b16eb"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/产品需求文档.docx",
+      "bytes": 37496,
+      "sha256": "fb9711356763cad282371fa261365e9b89670675d7cda9fa4e25efd34a9c52ea"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/供应商合同.docx",
+      "bytes": 37409,
+      "sha256": "18bf0a88f3cc14535dab7d724772e464227c94dbe9294574d93e6ae68f976a3d"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/项目计划.xlsx",
+      "bytes": 4773,
+      "sha256": "3602bc8b62ce8545d32a706b06fc3b0866e57fcf1243e1b440d893fdefa85bb0"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/CSV生成规则.json",
+      "bytes": 656,
+      "sha256": "047dbf44f300a320b50a4f8ba581486611779930a84b1742c3e2c08b7de4ac4d"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/images/sample-01.png",
+      "bytes": 5306,
+      "sha256": "d5f5bd3d3e7e38275f7e9cc802f7c029fe4fb2d865e9e77088f55f3458efbba0"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/images/sample-02.png",
+      "bytes": 5417,
+      "sha256": "27632755250f56594556ddb8e04da1753c68b33bfddd1a7e0f2cd2e1da7e76d4"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/images/sample-03.png",
+      "bytes": 5330,
+      "sha256": "d9e839148bb0bed8b7c2d6a90cfc2a821ac27dcd7ee65b16fe7218ab0f15e5ef"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/images/sample-04.png",
+      "bytes": 5184,
+      "sha256": "2210b28b52d5878516b8b169dcfa300afbe27ae5ecac555b2dbf7a3dcfedc745"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/images/sample-05.png",
+      "bytes": 1771692,
+      "sha256": "4cd074f97b98465fecb9bf436817d7743aac86c8039784cdcc0d239902eaf3a0"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/model-events.jsonl",
+      "bytes": 58332,
+      "sha256": "8f274194b0be19a7af25126a9b74145f69f7cc0e4b714da2166d89d3775e930d"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/web/payment.html",
+      "bytes": 204,
+      "sha256": "1e9d7069243026f69473c15d6b7025ef1af16ed5661437bd1c111858885edda2"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/web/refund.html",
+      "bytes": 189,
+      "sha256": "4b71ccdbea0ea055bf5e1c055d78ae8eb89829992732f1f3c7d3a8d067a3cdf2"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/web/release.html",
+      "bytes": 218,
+      "sha256": "6b14ef666f5d807779fbe907dadd80aa0343c7d5c6d72207fd3a653a982de62b"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/事件事实.json",
+      "bytes": 350,
+      "sha256": "6d49905378e52c605fb44f1f2c54978ae762489e7f0f14f94ccc9be1cc438d32"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/跨服务时间线.json",
+      "bytes": 1093,
+      "sha256": "d16994f16b48fd730775f94053b21ef6271521ece8e3d05ab5d8ff446e77e354"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/部门OKR事实.json",
+      "bytes": 798,
+      "sha256": "72c1dfe944ed1cb21c1f621b867cb08def4d09167a710d5e195c0d047dc016c5"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/销售订单3003行.csv",
+      "bytes": 90482,
+      "sha256": "af3a72985dec81934c578d461b511cc29af87593ddb81ebe3d34bb3e407d0f90"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/长上下文附件.txt",
+      "bytes": 241335,
+      "sha256": "eb8a500d0fc9ca38e0afc3118f9220d3ad408a93eac2ac0248e23cf049854de5"
+    },
+    {
+      "path": "boundaries/injections/C09-少一条的汇总.json",
+      "bytes": 1246,
+      "sha256": "59b235cd1e5c3e0baffd1de897fd67d48eb516d4598440930f8d21e1f702de4e"
+    },
+    {
+      "path": "boundaries/injections/C14-超体积.jpg",
+      "bytes": 2423280,
+      "sha256": "c3763eb4c1af4431a26ba8e8ca52c9f342851a1df599cc2eb1951d55c83cf43d"
+    },
+    {
+      "path": "boundaries/injections/C18-旧摘录.md",
+      "bytes": 118,
+      "sha256": "d2e962bb4ae50c29a7292316cd2e60b9cbecda8d7306a29f444e0cbf74df4727"
+    },
+    {
+      "path": "boundaries/injections/FIL-07-当前副本.txt",
+      "bytes": 50,
+      "sha256": "4fab1336e00f36942a7adb1976884322d2498d085ad69c7875d00fb77a8ec70b"
+    },
+    {
+      "path": "boundaries/injections/FIL-07-版本登记.json",
+      "bytes": 322,
+      "sha256": "d5420e0279aa7407a0876c928339f8dfc03bf35ffa7221508e07a734895f487a"
+    },
+    {
+      "path": "boundaries/injections/FIL-07-过期副本.txt",
+      "bytes": 50,
+      "sha256": "b4af6446a0b55da1cb6d6e47caa7a83170678a04cf3568780157c841d531e2e6"
+    }
+  ],
+  "generated_fixtures": [
+    {
+      "case_id": "FIL-31",
+      "path": "01-files/generated/attachment-199999999.bin",
+      "bytes": 199999999,
+      "kind": "zeros"
+    },
+    {
+      "case_id": "FIL-32",
+      "path": "01-files/generated/attachment-200000000.bin",
+      "bytes": 200000000,
+      "kind": "zeros"
+    },
+    {
+      "case_id": "FIL-33",
+      "path": "01-files/generated/attachment-200000001.bin",
+      "bytes": 200000001,
+      "kind": "zeros"
+    }
+  ],
+  "sources": {
+    "附件选取": "apps/app/src/react-app/domains/session/surface/composer/composer.tsx:602,1802",
+    "附件分流": "apps/app/src/react-app/domains/session/sync/prompt-attachment-parts.ts:294",
+    "附件入库": "apps/server/src/server.ts:3115,6091,6133,6157",
+    "文档工具": "apps/server/src/opencode-plugins/mobilework-file-reader.ts:81,531,577,611",
+    "文本预览": "apps/app/src/react-app/domains/session/artifacts/artifact-content.ts:130",
+    "产物登记": "apps/server/src/opencode-plugins/openwork-result-file.ts:315",
+    "会话恢复": "apps/server/src/session-creation-recovery.e2e.test.ts",
+    "技能生效": "apps/server/src/skill-application.ts:169",
+    "技能卸载": "apps/desktop/electron/mobilework/ipc.mjs:658",
+    "模型重试": "apps/desktop/electron/mobilework/model-proxy.mjs:479,2109",
+    "记忆": "invariants/memory-compaction.md",
+    "安装日志": "apps/desktop/build/installer.nsh:69,108,277,298",
+    "现有采集": "evals/perf/uat-trace-architecture.md:197",
+    "现有用例": "evals/perf/uat-component-loops.md"
+  },
+  "ops": {
+    "source_file": "MobileWork效率对比测试用例集（20题）.docx",
+    "source_sha256": "a1dd25a174af8c2de1a0dccd6f0a0f8b881c7fc7290a871a6ab021d4624510d4",
+    "case_count": 20,
+    "runs_per_environment": 84,
+    "turns_per_environment": 90,
+    "fixture_profile": "synthetic-ops-v1.1",
+    "original_assets_in_source": false
+  },
+  "boundary_case_count": 42
+}

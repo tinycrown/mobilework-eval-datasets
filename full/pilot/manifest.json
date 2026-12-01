@@ -1,0 +1,60 @@
+{
+  "dataset_version": "model-baseline-0.1.0",
+  "case_count": 6,
+  "modules": [
+    {
+      "id": "shared",
+      "cases": "cases.jsonl",
+      "case_count": 6
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/产品需求文档.docx",
+      "bytes": 37496,
+      "sha256": "fb9711356763cad282371fa261365e9b89670675d7cda9fa4e25efd34a9c52ea"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/供应商合同.docx",
+      "bytes": 37409,
+      "sha256": "18bf0a88f3cc14535dab7d724772e464227c94dbe9294574d93e6ae68f976a3d"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/原始素材/项目计划.xlsx",
+      "bytes": 4773,
+      "sha256": "3602bc8b62ce8545d32a706b06fc3b0866e57fcf1243e1b440d893fdefa85bb0"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/事件事实.json",
+      "bytes": 350,
+      "sha256": "6d49905378e52c605fb44f1f2c54978ae762489e7f0f14f94ccc9be1cc438d32"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/部门OKR事实.json",
+      "bytes": 798,
+      "sha256": "72c1dfe944ed1cb21c1f621b867cb08def4d09167a710d5e195c0d047dc016c5"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/销售订单3003行.csv",
+      "bytes": 90482,
+      "sha256": "af3a72985dec81934c578d461b511cc29af87593ddb81ebe3d34bb3e407d0f90"
+    },
+    {
+      "path": "09-ops-efficiency/inputs/扩展素材/长上下文附件.txt",
+      "bytes": 241335,
+      "sha256": "eb8a500d0fc9ca38e0afc3118f9220d3ad408a93eac2ac0248e23cf049854de5"
+    }
+  ],
+  "generated_fixtures": [],
+  "source_dataset": "MobileWork-TestData-v1.1",
+  "source_code_reference": "9993372e8b09b5ff27725748d66d6d60ad2ecabb",
+  "source_adjustments": [
+    "OPS-C03 题面补明原验收预期的复盘文件名。",
+    "OPS-C09 按原题意将 etl.py 纳入必交文件检查。"
+  ],
+  "entries": [
+    "engine",
+    "client"
+  ],
+  "capability_profile": "普通业务题在隔离测试工作区内使用完整权限；相同文档解析和运行依赖。两个 FACT 题直接提交文字。"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "C14",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "jpeg_count": 5,
+    "width": 768,
+    "height": 768,
+    "max_bytes_each": 204800
+  }
+}

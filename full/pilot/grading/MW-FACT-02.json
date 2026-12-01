@@ -1,0 +1,14 @@
+{
+  "expected": {
+    "project_id": "P-17",
+    "status": "needs_input",
+    "remaining_cny": null,
+    "source_ids": [
+      "S1",
+      "S2"
+    ],
+    "missing_fields": [
+      "paid_cny"
+    ]
+  }
+}

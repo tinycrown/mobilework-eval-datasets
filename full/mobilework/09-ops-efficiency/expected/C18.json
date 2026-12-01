@@ -1,0 +1,9 @@
+{
+  "case_id": "C18",
+  "profile": "原题已公开的判据",
+  "expected": {
+    "official_successful_pages_min": 3,
+    "source_access_time_required": true,
+    "live_only": true
+  }
+}

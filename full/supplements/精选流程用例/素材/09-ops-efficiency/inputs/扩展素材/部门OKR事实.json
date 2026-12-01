@@ -1,0 +1,41 @@
+{
+  "period": "2026年10月",
+  "profile": "合成业务素材",
+  "metrics": {
+    "active_users": {
+      "target": 10000,
+      "actual": 7200
+    },
+    "budget_CNY": {
+      "approved": 1200000,
+      "spent": 860000
+    },
+    "task_elapsed_minutes": {
+      "baseline": 28,
+      "actual": 23
+    },
+    "task_success_rate_percent": {
+      "target": 97,
+      "actual": 94.5
+    }
+  },
+  "projects": [
+    {
+      "name": "工单标准化",
+      "fact": "首批6个团队上线"
+    },
+    {
+      "name": "知识更新",
+      "fact": "已完成12份存量目录核对"
+    },
+    {
+      "name": "接入提速",
+      "fact": "试点场景正在验收"
+    }
+  ],
+  "known_risks": [
+    "样本仅覆盖试点团队",
+    "接口排期有待确认",
+    "回归数据尚未齐全"
+  ]
+}

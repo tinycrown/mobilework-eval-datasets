@@ -1,0 +1,1 @@
+{"operationId":"qa-redaction","traceId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","spanId":"4444444444444444","stage":"model.submit","authorization":"Bearer qa_fake_token_820","prompt":"QA_PROMPT_928","filePath":"C:\\SyntheticQA\\QA_SECRET_194.txt"}

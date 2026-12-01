@@ -1,0 +1,49 @@
+{
+  "dataset_version": "1.1-selected15",
+  "case_count": 15,
+  "source_list": "原始精选15题.jsonl",
+  "modules": [
+    {
+      "id": "02-sessions",
+      "name": "会话与工作区",
+      "scope": "发送、历史、切换、停止和运行恢复",
+      "case_count": 2,
+      "cases": "02-sessions/cases.jsonl"
+    },
+    {
+      "id": "06-interactions",
+      "name": "跨模块交互",
+      "scope": "专家、权限、并发、技能和产物",
+      "case_count": 5,
+      "cases": "06-interactions/cases.jsonl"
+    },
+    {
+      "id": "01-files",
+      "name": "文件与产物",
+      "scope": "选附件、入库、直传、读取、交付和预览",
+      "case_count": 1,
+      "cases": "01-files/cases.jsonl"
+    },
+    {
+      "id": "09-ops-efficiency",
+      "name": "OPS 效率与交付",
+      "scope": "原题与业务交付边界",
+      "cases": "09-ops-efficiency/cases.jsonl",
+      "case_count": 4
+    },
+    {
+      "id": "05-memory",
+      "name": "对话记忆",
+      "scope": "整理、读写、跳过和账号隔离",
+      "case_count": 2,
+      "cases": "05-memory/cases.jsonl"
+    },
+    {
+      "id": "04-models",
+      "name": "模型",
+      "scope": "选模、直连、重试、压缩和识图",
+      "case_count": 1,
+      "cases": "04-models/cases.jsonl"
+    }
+  ]
+}

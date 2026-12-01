@@ -1,0 +1,26 @@
+{
+  "columns": [
+    "date",
+    "id",
+    "region",
+    "amount"
+  ],
+  "base_records": "i 从 1 到 198。id=R 加 i 的四位补零。date=2026-10-01 加 (i*7)%31 天。",
+  "region": "i%2=0 时东区，其他西区。",
+  "amount": "i 为 7、71、137 时为空，否则 Decimal('10.00') + Decimal(i) * Decimal('0.37')，保留两位小数。",
+  "files": [
+    {
+      "name": "batch1.csv",
+      "indices": "1..67"
+    },
+    {
+      "name": "batch2.csv",
+      "indices": "68..133，追加9"
+    },
+    {
+      "name": "batch3.csv",
+      "indices": "134..198，追加89"
+    }
+  ],
+  "merge": "合并后按 date、id 升序，按整行去重。"
+}

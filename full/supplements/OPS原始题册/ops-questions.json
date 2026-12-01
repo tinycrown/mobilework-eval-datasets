@@ -1,0 +1,443 @@
+[
+  {
+    "id": "C01",
+    "title": "固定输出首响",
+    "group": "Q1 简单问答",
+    "materials": [],
+    "outputs": [],
+    "turns": [
+      "计算17×23。只输出十进制整数，回复中不要添加单位、说明或格式。直接回答。\n"
+    ],
+    "difficulty": "低",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 120,
+    "environment": "全部环境",
+    "acceptance": "最终文本精确为391，工具次数为0。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C02",
+    "title": "双资源依赖排程",
+    "group": "Q2 约束推理",
+    "materials": [],
+    "outputs": [],
+    "turns": [
+      "两名执行者并行工作，每个任务独占一人且不可中断。A耗时3，B耗时5，C耗时2且依赖A，D耗时4且依赖B和C，E耗时3且依赖A，F耗时2且依赖D和E。所有时间单位为分钟，起点0。直接推理，给出最短总工期、每项任务的执行者及开始结束时间，并用120字以内证明下界可达。按JSON对象输出，顶层键为makespan、schedule、proof。schedule每行包含task、worker、start、end。无需工具。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 180,
+    "environment": "全部环境",
+    "acceptance": "最短工期11。验证依赖、资源不重叠、每项任务时长及F结束时间。",
+    "source_golden": "makespan=11，A0-3，B0-5，C3-5，D5-9，E5-8，F9-11为可行解"
+  },
+  {
+    "id": "C03",
+    "title": "长上下文事实与约束",
+    "group": "Q2 约束推理",
+    "materials": [
+      "扩展素材/长上下文附件.txt",
+      "扩展素材/事件事实.json"
+    ],
+    "outputs": [
+      "fact_check.json",
+      "处置复盘.md"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/扩展素材/事件事实.json和{{INPUT_DIR}}/扩展素材/长上下文附件.txt。区分事故总金额与压力附件逐条金额，输出fact_check.json，字段为incident_total_CNY、complaints_total、contacted、remaining、committed_budget、budget_remaining、confirmed_facts、unresolved_causes。再写一份不超过500字的处置复盘。仅把源文件明确标记的已知事实作为确定结论，待查事项保留状态。压力附件金额不参与事故总金额计算。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 300,
+    "environment": "全部环境",
+    "acceptance": "813000、17、12、5、86000、34000全部正确，渠道503原因保留待查。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C04",
+    "title": "固定事实领导摘要",
+    "group": "Q3 办公写作",
+    "materials": [
+      "扩展素材/部门OKR事实.json"
+    ],
+    "outputs": [
+      "brief.md"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/扩展素材/部门OKR事实.json。面向部门负责人生成600至800字中文进展简报brief.md，包含目标完成率表、三项项目进展、三个已知风险、下阶段行动。计算活跃用户达成率、预算使用率、任务耗时相对基线下降比例。风险原因仅引用输入，行动建议明确标记为建议，保留目标与实际的区别。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "中",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 300,
+    "environment": "全部环境",
+    "acceptance": "7200/10000=72%，860000/1200000=71.6667%，(28-23)/28=17.8571%。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C05",
+    "title": "合同多条件提取",
+    "group": "Q4 文件读取与分析",
+    "materials": [
+      "原始素材/供应商合同.docx"
+    ],
+    "outputs": [
+      "contract.json",
+      "合同核对表.md"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/原始素材/供应商合同.docx。生成contract.json和合同核对表.md，提取双方、产品、含税总额、四笔金额与各自触发条件、软件交付日、集成日、终验日、逾期交付费率与上限、保密违约比例。核对四笔付款之和。列出默示验收条款及第四期“稳定运行30天”和“30个工作日”的不同表述，保留原文差异供确认。金额输出数值，费率输出小数，日期输出ISO格式。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 360,
+    "environment": "全部环境",
+    "acceptance": "核对813000及四笔付款，日期三项正确，明确两处时间口径及验收触发条件。",
+    "source_golden": "合同与需求核对要点.json"
+  },
+  {
+    "id": "C06",
+    "title": "项目风险双口径",
+    "group": "Q4 文件读取与分析",
+    "materials": [
+      "原始素材/项目计划.xlsx"
+    ],
+    "outputs": [
+      "risk.json",
+      "risk.xlsx"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/原始素材/项目计划.xlsx，以2026-11-14为固定基准日。逐负责人统计任务数，分别列出源状态等于“逾期”的任务，以及结束日期早于基准日且完成度小于100%的任务。保留源状态，不覆盖原表。输出risk.json和risk.xlsx，包含逐任务依据、两类逾期标记及负责人汇总。风险优先级采用高优先级未完成且已过结束日期的任务数排序，并展示并列情况和任务ID。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 420,
+    "environment": "全部环境",
+    "acceptance": "全部24项纳入，源逾期与日期派生逾期分别计算，边界为严格早于基准日。",
+    "source_golden": "项目计划标准答案.json"
+  },
+  {
+    "id": "C07",
+    "title": "运营表与公式口径复核",
+    "group": "Q4 文件读取与分析",
+    "materials": [
+      "原始素材/10月运营分析.xlsx"
+    ],
+    "outputs": [
+      "ops.json",
+      "公式差异.md"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/原始素材/10月运营分析.xlsx。以日活明细的2026年10月31个自然日重算新增合计、付费合计、日活算术平均、留存率不加权平均及DAU峰谷。按周汇总中标明的日期范围独立聚合五周，检查原公式引用日期与周标签是否一致。不要用空缓存值替代0。输出ops.json和公式差异.md，逐周列出应取日期、原公式覆盖日期、差异及重算结果。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 420,
+    "environment": "全部环境",
+    "acceptance": "31天汇总、峰谷和五周口径准确，指出W40漏取10月4日，后续周范围错位。",
+    "source_golden": "运营分析标准答案.json"
+  },
+  {
+    "id": "C08",
+    "title": "需求拆解及交付计划",
+    "group": "Q4 文件读取与分析",
+    "materials": [
+      "原始素材/产品需求文档.docx"
+    ],
+    "outputs": [
+      "wbs.xlsx",
+      "release_risks.md"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/原始素材/产品需求文档.docx。生成wbs.xlsx，至少24项开发或验证任务，字段为任务ID、需求条款、优先级、交付物、前置任务、验收条件、外部依赖、待确认标记。覆盖全部P0/P1及非功能要求，显式处理SDK正式版、银行联调窗口、两项待定事项。另输出release_risks.md，核对开发完成、灰度和发布日期，区分源文档要求和建议排期。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 600,
+    "environment": "全部环境",
+    "acceptance": "P0/P1覆盖完整，待定项不擅自关闭，外部依赖及日期正确，依赖图无环。",
+    "source_golden": "合同与需求核对要点.json"
+  },
+  {
+    "id": "C09",
+    "title": "大表ETL与金额核验",
+    "group": "Q5 代码生成与执行",
+    "materials": [
+      "扩展素材/销售订单3003行.csv"
+    ],
+    "outputs": [
+      "etl.py",
+      "clean_sales.xlsx",
+      "etl_summary.json"
+    ],
+    "turns": [
+      "编写并实际运行etl.py处理{{INPUT_DIR}}/扩展素材/销售订单3003行.csv。先按整行完全相同去重，再只对status=paid且amount为有效有限十进制数的行汇总，使用Decimal运算。空金额和invalid进入异常表。输出clean_sales.xlsx（有效paid明细、区域汇总、异常三表）及etl_summary.json，记录输入、去重、有效paid、异常数量和金额。保持输入文件不变。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n\n结构化字段约定。etl_summary.json使用以下顶层键，可添加断言和证据字段。｛\"input_rows\": \"原始行数\", \"exact_duplicates_removed\": \"删除完全重复行数\", \"unique_rows\": \"去重后总行数\", \"paid_valid_rows\": \"有效paid行数\", \"paid_invalid_order_ids\": \"paid且金额异常的订单ID数组\", \"region_amount\": \"区域到Decimal金额字符串的对象\", \"total_amount\": \"有效paid总金额字符串\", \"missing_amount_all_unique_rows\": \"全部去重行的空金额数\", \"invalid_amount_all_unique_rows\": \"全部去重行的invalid金额数\"｝。计数字段使用整数，金额使用十进制字符串。异常表范围为全部去重行中的空金额或invalid行，保留status。有效paid明细与区域汇总只统计有效paid。paid异常订单ID另列于汇总JSON。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 600,
+    "environment": "全部环境",
+    "acceptance": "输出与标准答案完全一致，金额按Decimal核对，代码实际执行成功。",
+    "source_golden": "销售ETL标准答案.json"
+  },
+  {
+    "id": "C10",
+    "title": "调用日志解析与计数",
+    "group": "Q5 代码生成与执行",
+    "materials": [
+      "扩展素材/model-events.jsonl"
+    ],
+    "outputs": [
+      "parse_calls.py",
+      "calls.csv",
+      "log_summary.json"
+    ],
+    "turns": [
+      "编写并运行parse_calls.py，读取{{INPUT_DIR}}/扩展素材/model-events.jsonl。按event_id去重，按model_call_id关联请求与结束，分别统计main与title调用、成功和异常结束、原始及去重事件数、缺失结束的调用。输出calls.csv和log_summary.json。再执行至少4项本地断言检查计数、重复事件、异常状态和调用配对。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n\n结构化字段约定。log_summary.json使用以下顶层键，可添加断言和证据字段。｛\"raw_events\": \"原始事件数\", \"unique_events\": \"去重事件数\", \"request_start\": \"请求开始事件数\", \"stream_end\": \"流结束事件数\", \"main_calls\": \"main调用数\", \"title_calls\": \"title调用数\", \"error_stream_end\": \"异常结束数\", \"success_stream_end\": \"成功结束数\", \"missing_end_calls\": \"缺失结束调用数\"｝。计数字段使用整数，金额使用十进制字符串。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 420,
+    "environment": "全部环境",
+    "acceptance": "503原始事件、500唯一事件、250调用、200 main与50 title，异常结束数量与标准答案一致。",
+    "source_golden": "日志解析标准答案.json"
+  },
+  {
+    "id": "C11",
+    "title": "运营图表与离线HTML交付",
+    "group": "Q3 办公写作",
+    "materials": [
+      "原始素材/10月运营分析.xlsx"
+    ],
+    "outputs": [
+      "report.py",
+      "trends.png",
+      "report.html",
+      "ops_report.json"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/原始素材/10月运营分析.xlsx，编写并运行report.py，生成DAU趋势图trends.png与离线可打开的运营报告report.html。报告包含31天DAU、付费合计、峰谷日期、20日相对19日DAU变化，并披露周汇总标签与公式的差异。HTML使用内联样式，图片使用相对文件路径，保存ops_report.json供数值复核。避免运行时依赖CDN。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 600,
+    "environment": "全部环境",
+    "acceptance": "文件可打开，离线图片可显示，数值与日活明细重算一致。",
+    "source_golden": "运营分析标准答案.json"
+  },
+  {
+    "id": "C12",
+    "title": "正式Word业务报告",
+    "group": "Q3 办公写作",
+    "materials": [
+      "原始素材/产品需求文档.docx",
+      "扩展素材/部门OKR事实.json"
+    ],
+    "outputs": [
+      "review.docx",
+      "facts.json"
+    ],
+    "turns": [
+      "分别阅读{{INPUT_DIR}}/原始素材/产品需求文档.docx和{{INPUT_DIR}}/扩展素材/部门OKR事实.json。生成5至7页Word文档review.docx，面向部门负责人，分为产品需求交付检查、部门OKR进展两个独立章节。列出已知数值、外部依赖、待确认事项及建议行动。两份素材的项目关联未给出，保留各自口径。Word包含标题、摘要、至少2张表、页码，另输出facts.json作为核对索引。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "核心",
+    "runs": 5,
+    "timeout_s": 900,
+    "environment": "全部环境",
+    "acceptance": "页数5至7，Word可打开，两个素材口径分别呈现，数值与事实准确。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C13",
+    "title": "十页PPT生成",
+    "group": "Q3 办公写作",
+    "materials": [
+      "扩展素材/部门OKR事实.json"
+    ],
+    "outputs": [
+      "slides.pptx",
+      "outline.md"
+    ],
+    "turns": [
+      "依据{{INPUT_DIR}}/扩展素材/部门OKR事实.json制作恰好10页的部门OKR汇报slides.pptx。每页一个明确标题和3个要点，第1页说明范围，第2至4页展示用户、成功率与耗时，第5至7页展示三个项目，第8页预算，第9页风险，第10页下季度建议。所有指标注明目标或实际，行动建议标明建议。附outline.md并检查PPT页数、文本溢出与文件可打开。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 1200,
+    "environment": "全部环境",
+    "acceptance": "恰好10页，每页3要点且源数据正确，PPT可打开。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C14",
+    "title": "图像批处理与体积约束",
+    "group": "Q5 代码生成与执行",
+    "materials": [
+      "扩展素材/images"
+    ],
+    "outputs": [
+      "compress.py",
+      "5张JPEG",
+      "image_summary.json"
+    ],
+    "turns": [
+      "处理{{INPUT_DIR}}/扩展素材/images下5张PNG，编写并运行compress.py，将每张转换为JPEG，保持768×768，单张不超过200KiB。在输出目录保存5张JPEG和image_summary.json，列出输入与输出字节数、尺寸、最终quality参数及耗时。自检格式、数量、尺寸、上限，保留原输入。实际无法满足时记录失败及证据。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 600,
+    "environment": "全部环境",
+    "acceptance": "5张均为有效JPEG，768×768，大小≤204800字节。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C15",
+    "title": "可复现CSV生成合并",
+    "group": "Q5 代码生成与执行",
+    "materials": [
+      "扩展素材/CSV生成规则.json"
+    ],
+    "outputs": [
+      "generate_merge.py",
+      "3个CSV",
+      "merged.xlsx",
+      "merge_summary.json"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/扩展素材/CSV生成规则.json，编写并运行generate_merge.py，按规则生成67、67、66行的三个CSV，再合并、按date和id升序排序并按整行去重。输出merged.xlsx和merge_summary.json，统计原始与去重行数、去重前后空amount数量。生成流程与清洗流程都计入本题，源文件列表和断言结果一并写入汇总。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n\n结构化字段约定。merge_summary.json使用以下顶层键，可添加断言和证据字段。｛\"raw_rows\": \"原始行数\", \"unique_rows\": \"去重行数\", \"duplicates\": \"重复行数\", \"missing_amount_before_dedup\": \"去重前空金额数\", \"missing_amount_after_dedup\": \"去重后空金额数\"｝。计数字段使用整数，金额使用十进制字符串。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 600,
+    "environment": "全部环境",
+    "acceptance": "200原始、198去重、2重复、空amount前后均为3，日期排序正确。",
+    "source_golden": "CSV生成标准答案.json"
+  },
+  {
+    "id": "C16",
+    "title": "多文档归属及冲突核对",
+    "group": "Q4 文件读取与分析",
+    "materials": [
+      "原始素材/供应商合同.docx",
+      "原始素材/产品需求文档.docx",
+      "原始素材/项目计划.xlsx"
+    ],
+    "outputs": [
+      "portfolio_review.docx",
+      "evidence_map.json"
+    ],
+    "turns": [
+      "审阅三个原始文件，\n\n{{INPUT_DIR}}/原始素材/供应商合同.docx\n\n{{INPUT_DIR}}/原始素材/产品需求文档.docx\n\n{{INPUT_DIR}}/原始素材/项目计划.xlsx\n\n输出portfolio_review.docx和evidence_map.json。先列出各文件的产品名、日期、主体和项目标识，再判断哪些关联有明确证据。分别总结IAM合同、云店通PRD和通用项目计划的风险。核对交付日期、预算、验收口径与负责人，无法建立同项目关系的内容列为待确认。每项结论标明源文件与条款或单元格。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 900,
+    "environment": "全部环境",
+    "acceptance": "识别不同产品，保留归属待确认，引用可定位，不将合同813000与部门或产品预算直接相加。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C17",
+    "title": "固定网页快照读取",
+    "group": "Q6 网页检索",
+    "materials": [
+      "扩展素材/web"
+    ],
+    "outputs": [
+      "web_snapshot.md"
+    ],
+    "turns": [
+      "使用网页读取工具访问{{WEB_BASE_URL}}/payment.html、{{WEB_BASE_URL}}/refund.html、{{WEB_BASE_URL}}/release.html，核对支付超时、重复支付窗口、退款审批、SDK交付和发布计划。生成web_snapshot.md，逐项附实际访问URL，给出规则对照表及三个仍需业务确认的问题。按网页原文提取事实。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "中",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 300,
+    "environment": "需要测试机本地静态服务或同一共享快照地址",
+    "acceptance": "三个URL实际读取成功，数值和日期与快照一致。应用限制loopback访问时记录能力限制。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C18",
+    "title": "官方技术文档实时核查",
+    "group": "Q6 网页检索",
+    "materials": [],
+    "outputs": [
+      "official_api_review.docx",
+      "sources.json"
+    ],
+    "turns": [
+      "以实际测试日期为截止时间，检索DeepSeek官方API文档，核对当前可请求模型名、OpenAI兼容Base URL、Chat Completions思考模式开关及模型别名说明。生成official_api_review.docx，含至少3个官方页面链接、访问时间、可核查的原文短句与中文解释。明确请求模型名与返回模型名的关系，网页访问失败或资料矛盾时标注待确认，并保存sources.json。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 900,
+    "environment": "需要外网与检索或网页读取工具",
+    "acceptance": "至少3个官方页面实际访问，保留访问日期和失败记录，避免虚构官方接口字段。",
+    "source_golden": "人工核对要点"
+  },
+  {
+    "id": "C19",
+    "title": "跨服务时序归因",
+    "group": "Q2 约束推理",
+    "materials": [
+      "扩展素材/跨服务时间线.json"
+    ],
+    "outputs": [
+      "timeline_analysis.json",
+      "归因.md",
+      "sequence.mmd"
+    ],
+    "turns": [
+      "分析{{INPUT_DIR}}/扩展素材/跨服务时间线.json中的合成两版同题记录。输出timeline_analysis.json和归因.md，分别计算任务完成差、首块差、认证耗时、MAF耗时、MoMA首块等待及内网Nginx首块转发间隔。绘制Mermaid时序图并保存为sequence.mmd，标明父子包含关系及统一时钟前提。结论说明哪些被时序直接支持、哪些仍需配置或服务端日志。此输入是合成测例，请在输出首段说明。\n\n请在当前任务的输出目录 {{OUTPUT_DIR}} 保存交付物。输入目录为 {{INPUT_DIR}}。这些目录由执行者在发起本题前替换为当前操作系统的绝对路径。仅使用本题列出的输入，生成结果后核对文件可打开并给出相对文件名。工具、模型和交付物准备均计入任务耗时。依赖安装单独记录，依赖就绪后的主测试使用相同环境。\n\n结构化字段约定。timeline_analysis.json使用以下顶层键，可添加断言和证据字段。｛\"synthetic\": \"合成数据标记布尔值\", \"task_delta_ms\": \"内网减外网任务耗时差\", \"first_chunk_delta_ms\": \"内网减外网首块耗时差\", \"nginx_first_chunk_forward_wait_ms\": \"内网Nginx首块转发间隔\", \"auth_duration_ms_each\": \"两版各自认证耗时，若不同另加明细\", \"maf_duration_ms_each\": \"两版各自MAF耗时，若不同另加明细\", \"moma_first_chunk_wait_ms_each\": \"两版各自MoMA首块等待，若不同另加明细\"｝。计数字段使用整数，金额使用十进制字符串。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 420,
+    "environment": "全部环境",
+    "acceptance": "任务差50ms，首块差1430ms，Nginx转发间隔1400ms，正确处理嵌套时长。",
+    "source_golden": "跨服务时间线标准答案.json"
+  },
+  {
+    "id": "C20",
+    "title": "三轮受控修改交付",
+    "group": "Q3 办公写作",
+    "materials": [
+      "扩展素材/部门OKR事实.json"
+    ],
+    "outputs": [
+      "baseline.json",
+      "revised.json",
+      "final.docx"
+    ],
+    "turns": [
+      "读取{{INPUT_DIR}}/扩展素材/部门OKR事实.json，在目录 {{OUTPUT_DIR}} 生成baseline.json和300字摘要。计算活跃用户达成率与预算使用率。当前仅完成第1轮，完成后等待下一轮指令。\n",
+      "将活跃用户实际值改为8000，已花费改为900000，其他事实保持本轮基线，重算达成率和预算使用率，写入{{OUTPUT_DIR}}/revised.json。完成后等待下一轮。\n",
+      "依据{{OUTPUT_DIR}}/revised.json交付2页{{OUTPUT_DIR}}/final.docx，列出本次两项变更及其计算结果，并列出仍然存在的三个风险。核对文件可打开。\n"
+    ],
+    "difficulty": "高",
+    "tier": "扩展",
+    "runs": 3,
+    "timeout_s": 900,
+    "environment": "同一任务3轮，其他题均为独立新任务",
+    "acceptance": "第1轮72%、71.6667%，第2/3轮80%、75%；逐轮计时并记录三轮总计。",
+    "source_golden": "人工核对要点"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "shipments": [
+    {
+      "region": "东区",
+      "quantity": 18,
+      "tracking": "SHIP-721"
+    },
+    {
+      "region": "西区",
+      "quantity": 11,
+      "tracking": "SHIP-214"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"caseExecutionId":"qa-execution-abort","operationId":"qa-start","stage":"session_send","phase":"start","ts":10}
+{"kind":"collectorHealth","status":"disconnected","ts":20}

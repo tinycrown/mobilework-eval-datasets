@@ -1,0 +1,85 @@
+{
+  "case_id": "C11",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "days": 31,
+    "html_image_path": "trends.png",
+    "offline": true,
+    "executed_script": "report.py",
+    "new_users_sum": 5394,
+    "paid_sum": 42842,
+    "average_dau": 4242.032258,
+    "retention_average_percent": 38.2,
+    "peak": [
+      "2026-10-20",
+      5240
+    ],
+    "trough": [
+      "2026-10-01",
+      3478
+    ],
+    "dau_delta_20_vs_19": 823,
+    "weeks": [
+      {
+        "week": "W40",
+        "expected_range": [
+          "2026-10-01",
+          "2026-10-04"
+        ],
+        "source_formula_range": [
+          "2026-10-01",
+          "2026-10-03"
+        ],
+        "daily_dau_recalculated": 14380
+      },
+      {
+        "week": "W41",
+        "expected_range": [
+          "2026-10-05",
+          "2026-10-11"
+        ],
+        "source_formula_range": [
+          "2026-10-04",
+          "2026-10-10"
+        ],
+        "daily_dau_recalculated": 26773
+      },
+      {
+        "week": "W42",
+        "expected_range": [
+          "2026-10-12",
+          "2026-10-18"
+        ],
+        "source_formula_range": [
+          "2026-10-11",
+          "2026-10-17"
+        ],
+        "daily_dau_recalculated": 29200
+      },
+      {
+        "week": "W43",
+        "expected_range": [
+          "2026-10-19",
+          "2026-10-25"
+        ],
+        "source_formula_range": [
+          "2026-10-18",
+          "2026-10-24"
+        ],
+        "daily_dau_recalculated": 32372
+      },
+      {
+        "week": "W44",
+        "expected_range": [
+          "2026-10-26",
+          "2026-10-31"
+        ],
+        "source_formula_range": [
+          "2026-10-25",
+          "2026-10-31"
+        ],
+        "daily_dau_recalculated": 28778
+      }
+    ]
+  }
+}

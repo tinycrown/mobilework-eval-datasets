@@ -1,0 +1,9 @@
+{
+  "case_id": "C04",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "active_users_percent": 72,
+    "budget_use_percent": 71.6667,
+    "elapsed_reduction_percent": 17.8571
+  }
+}

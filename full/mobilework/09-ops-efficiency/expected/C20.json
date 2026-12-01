@@ -1,0 +1,17 @@
+{
+  "case_id": "C20",
+  "profile": "合成素材的验收参考",
+  "expected": {
+    "same_session": true,
+    "turns": 3,
+    "final_docx_pages": 2,
+    "baseline_percent": {
+      "active_users": 72,
+      "budget_used": 71.6667
+    },
+    "revised_percent": {
+      "active_users": 80,
+      "budget_used": 75
+    }
+  }
+}

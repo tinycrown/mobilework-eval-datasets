@@ -1,0 +1,31 @@
+{
+  "attempts": [
+    {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "sse_data": [
+        {
+          "id": "chatcmpl-qa-model",
+          "object": "chat.completion.chunk",
+          "model": "glm5.2",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "已产生有效内容。"
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "glm5.2",
+          "error": {
+            "code": 507,
+            "message": "Fixture overloaded"
+          }
+        }
+      ]
+    }
+  ]
+}
